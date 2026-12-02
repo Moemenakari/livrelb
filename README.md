@@ -1,13 +1,44 @@
 # LIVRE — Personalized Jewelry from Lebanon
 
+[![CI](https://github.com/Moemenakari/livrelb/actions/workflows/ci.yml/badge.svg)](https://github.com/Moemenakari/livrelb/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 **Live shop:** https://shop.livrelb.workers.dev  
 **Admin panel:** https://shop.livrelb.workers.dev/admin  
 **Built by:** Moemen — for **Mrshop Nour**  
-**Status:** Live · Running on **$0/month**
+**Status:** Live · Running on **$0/month** · **Open source (MIT)**
 
 LIVRE ("1 Livre", the old Lebanese 1-Lira coin) is a full e-commerce platform for a Lebanese jewelry business: personalized name necklaces, the Lebanese Lira collection, charms, gifts and gift boxes. Customers type a name and watch it appear live on the piece before they buy.
 
 I designed, built, debugged and launched this platform end to end: product, architecture, database, frontend, backend, hosting, security, backups, monitoring and the handover to the business. This README is the full story of how I did it, what I used, what went wrong, and how I fixed it, all on free plans, from Lebanon.
+
+---
+
+## Use LIVRE for your own shop
+
+LIVRE is open source under the [MIT License](LICENSE). It was built for one Lebanese jewelry shop, but most small shops in Lebanon and the region have the same problem: they sell through Instagram DMs and WhatsApp, with no affordable store that handles **personalized orders**, **several sellers** and **Arabic customers**. LIVRE is meant to become that base.
+
+What you get out of the box:
+
+- A fast storefront with a **live preview** of personalized products (type a name, see it on the piece)
+- Checkout that works inside **Instagram and Facebook in-app browsers**, with WhatsApp hand-off
+- An **admin panel** for products, orders, delivery, customers, promo codes, reviews and staff with roles
+- **Loyalty points**, order tracking and phone notifications for staff
+- **RTL-ready** code, all text in one translation file
+- Server-side pricing, Row Level Security and encrypted daily backups
+- Runs on **free plans** (Cloudflare Workers + Supabase)
+
+Try it in two minutes, no accounts needed (it runs on the sample catalog):
+
+```bash
+git clone https://github.com/Moemenakari/livrelb.git
+cd livrelb
+npm install
+npm run dev
+```
+
+Then connect your own Supabase project ([`docs/database.md`](docs/database.md)), deploy to Cloudflare ([`docs/hosting.md`](docs/hosting.md)), and change the name, colors and products from the admin. Want to help make it easier to rebrand? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -522,6 +553,8 @@ With `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.
 | `npm run lint` | ESLint (also blocks hardcoded text in JSX) |
 | `npm run typecheck` | TypeScript check |
 | `npm run i18n:check` | Validates `messages/en.json` |
+| `npm test` | Unit tests (Vitest) |
+| `npm run check` | Lint + typecheck + translations + tests, the same as CI |
 | `npm run preview` | Cloudflare build, run locally in the Workers runtime |
 | `npm run deploy` | Cloudflare build and deploy (normally automatic on push to `main`) |
 | `npm run db:seed:generate` | Rewrites `supabase/seed.sql` from the sample catalog |
@@ -543,7 +576,8 @@ scripts/static-pages.mjs     Turns built pages into static assets
 worker.mjs, publish-due.mjs  Worker entry and the nightly check
 supabase/migrations/         Schema, RLS, functions
 messages/en.json             All UI text
-.github/workflows/           Daily encrypted database backup
+.github/workflows/           CI (every push and PR) and the daily encrypted database backup
+tests/                       Unit tests (Vitest)
 ```
 
 ### Codebase rules
@@ -559,6 +593,8 @@ messages/en.json             All UI text
 
 ## 17. Roadmap
 
+- [ ] Make rebranding easy: shop name, colors and contact details from one config file
+- [ ] More tests: checkout pricing and order flows against a local Supabase
 - [ ] Domain **livrelb.com**, then `images.livrelb.com` for photos and free cache rules
 - [ ] "X sold" and "#1 Best Seller" badges from a database function
 - [ ] Arabic version (RTL already supported in the code)
@@ -582,3 +618,5 @@ messages/en.json             All UI text
 ---
 
 Built in Lebanon by **Moemen** for **Mrshop Nour**. 🇱🇧
+
+Released under the [MIT License](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).

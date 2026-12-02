@@ -2,6 +2,20 @@
   "name": "livre",
   "version": "0.1.0",
   "private": true,
+  "description": "Open-source e-commerce platform for small shops in Lebanon: personalized products, live name preview, multi-seller admin, Arabic/RTL-ready, runs on free plans.",
+  "license": "MIT",
+  "author": "Moemen Akkari (https://github.com/Moemenakari)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Moemenakari/livrelb.git"
+  },
+  "homepage": "https://shop.livrelb.workers.dev",
+  "bugs": {
+    "url": "https://github.com/Moemenakari/livrelb/issues"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/check-dynamic-routes.mjs",
@@ -9,12 +23,15 @@
     "lint": "eslint",
     "i18n:check": "node scripts/check-messages.mjs",
     "check:dynamic": "node scripts/check-dynamic-routes.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:seed:generate": "tsx scripts/generate-seed.ts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "db:create-owner": "tsx --env-file=.env.local scripts/create-owner.ts"
+    "db:create-owner": "tsx --env-file=.env.local scripts/create-owner.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm run typecheck && npm run i18n:check && npm test"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.7",
@@ -44,6 +61,7 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
+    "vitest": "^3.2.7",
     "wrangler": "^4.144.0"
   }
 }
