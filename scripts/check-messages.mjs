@@ -1,7 +1,7 @@
-// The website is English only: this only checks that messages/en.json is valid.
+// Every locale in src/i18n/routing.ts must have the same message keys as English.
 import { readFileSync } from "node:fs";
 
-const locales = ["en"];
+const locales = ["en", "ar"];
 
 function load(locale) {
   const file = new URL(`../messages/${locale}.json`, import.meta.url);

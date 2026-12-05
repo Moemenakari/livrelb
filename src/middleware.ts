@@ -76,13 +76,6 @@ export default async function proxy(request: NextRequest) {
     return response;
   }
 
-  // The Arabic website is gone: /ar/... opens the same page in English.
-  if (/^\/ar(\/|$)/.test(request.nextUrl.pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = request.nextUrl.pathname.replace(/^\/ar/, "/en");
-    return NextResponse.redirect(url, 308);
-  }
-
   const personal = request.nextUrl.pathname.match(/^\/r\/([^/]+)\/?$/);
   if (personal) {
     const code = personal[1].toLowerCase();
@@ -94,12 +87,13 @@ export default async function proxy(request: NextRequest) {
     return response;
   }
 
-  // English only: /en/... is the website; anything else goes to its /en twin ("/" opens /en).
+  // /en/... and /ar/... are the website; anything else goes to its /en twin ("/" opens /en).
   const { pathname } = request.nextUrl;
   let response: NextResponse;
-  if (/^\/en(\/|$)/.test(pathname)) {
+  const locale = pathname.match(/^\/(en|ar)(\/|$)/)?.[1];
+  if (locale) {
     const headers = new Headers(request.headers);
-    headers.set("X-NEXT-INTL-LOCALE", "en");
+    headers.set("X-NEXT-INTL-LOCALE", locale);
     response = NextResponse.next({ request: { headers } });
   } else {
     const url = request.nextUrl.clone();

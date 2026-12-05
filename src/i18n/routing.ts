@@ -1,9 +1,8 @@
 import { defineRouting } from "next-intl/routing";
 
-// The website is in English only. Arabic stays where it belongs: the products (Arabic names,
-// letters and fonts). Old /ar links are sent to /en by the proxy.
+// The website is available in English and Arabic. The admin stays English only.
 export const routing = defineRouting({
-  locales: ["en"],
+  locales: ["en", "ar"],
   defaultLocale: "en",
   localeDetection: false,
 });
